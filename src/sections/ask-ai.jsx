@@ -1,4 +1,7 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import chairImage from '../assets/chair.webp';
+import tableImage from '../assets/table.webp';
+import telephoneImage from '../assets/telephone.webp';
 
 // Fallback AppContext so this single file compiles standalone without ../AppContext.jsx.
 // When copying back into your multi-file project, swap this back to:
@@ -9,11 +12,9 @@ export const AppContext = createContext(null);
 // Replace this value with the exact orange hex shade used in your Brability brand stylesheet.
 const BRABILITY_ORANGE = '#FF5A1F';
 
-// Local asset paths — update these filenames/paths to match your public/assets folder
-// (or replace with ES imports like `import tableImg from '../assets/table.png'`).
-const TABLE_IMAGE_SRC = 'src/assets/table.webp';
-const CHAIR_IMAGE_SRC = 'src/assets/chair.webp';
-const TELEPHONE_IMAGE_SRC = 'src/assets/telephone.webp';
+const TABLE_IMAGE_SRC = tableImage;
+const CHAIR_IMAGE_SRC = chairImage;
+const TELEPHONE_IMAGE_SRC = telephoneImage;
 
 // Fine-tune these two alignment values if your local PNGs include extra transparent padding:
 // - TELEPHONE_REST_BOTTOM_CLASS lifts/lowers the phone onto your table's surface.
