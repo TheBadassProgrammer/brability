@@ -107,9 +107,7 @@ export default function Navigation() {
     setMobileMenuOpen,
     openBookingModal,
     selectServiceFromNav,
-    selectIndustryFromNav,
     setDetailModal,
-    setActiveCatalogTab,
   } = useContext(AppContext);
   const [isVisible, setIsVisible] = useState(true);
   const previousScrollY = useRef(0);
@@ -239,55 +237,15 @@ export default function Navigation() {
               </div>
             </div>
 
-            {/* Industries Dropdown */}
-            <div className="relative group py-5">
-              <button type="button" className="nav-link-item">
-                <span className="nav-link-roll">
-                  <span className="nav-link-text">Industries</span>
-                  <span className="nav-link-text-clone" aria-hidden="true">
-                    Industries
-                  </span>
+            <a href="/restaurant-growth-pack/" className="nav-link-item">
+              <span className="nav-link-roll">
+                <span className="nav-link-text">Growth Pack</span>
+                <span className="nav-link-text-clone" aria-hidden="true">
+                  Growth Pack
                 </span>
-                <svg
-                  className="w-3.5 h-3.5 text-[#A1A1AA] group-hover:text-white group-hover:rotate-180 transition-all duration-200"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="1.8"
-                    d="M19 9l-7 7-7-7"
-                  />
-                </svg>
-              </button>
-              <div className="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-2.5 w-[225px] z-50">
-                <div className="nav-dropdown-panel divide-y divide-white/[0.07]">
-                  {[
-                    'Defense & Military Tech',
-                    'SaaS',
-                    'AI Products',
-                    'EdTech',
-                    'MedTech',
-                    'Gaming',
-                    'Web3',
-                    'B2B Services',
-                    'Wellness',
-                    'Nonprofit',
-                  ].map((indName, idx) => (
-                    <a
-                      key={indName}
-                      href="#services-section"
-                      onClick={() => selectIndustryFromNav(idx)}
-                      className="nav-dropdown-link"
-                    >
-                      {indName}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
+              </span>
+              <span className="nav-link-dot" aria-hidden="true" />
+            </a>
 
             {[
               { label: 'Works', href: '#works-section' },
@@ -383,14 +341,11 @@ export default function Navigation() {
                 Services (7)
               </a>
               <a
-                href="#services-section"
-                onClick={() => {
-                  setActiveCatalogTab('industries');
-                  setMobileMenuOpen(false);
-                }}
+                href="/restaurant-growth-pack/"
+                onClick={() => setMobileMenuOpen(false)}
                 className="p-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08]"
               >
-                Industries (10)
+                Growth Pack
               </a>
               <a
                 href="#works-section"

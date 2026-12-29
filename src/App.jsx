@@ -16,7 +16,6 @@ import Timeline from './sections/timeline.jsx';
 import Blog from './sections/blog.jsx';
 import Faq from './sections/faq.jsx';
 import AskAi from './sections/ask-ai.jsx';
-import BusinessCardSection from './sections/business_card.jsx';
 import { Footer } from './sections/footer-new.jsx';
 
 function AppContent() {
@@ -43,7 +42,6 @@ function AppContent() {
         <Blog />
         <Faq />
         <AskAi />
-        <BusinessCardSection />
       </main>
       <Footer />
       <AppModals />

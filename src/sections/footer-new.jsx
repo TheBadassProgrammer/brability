@@ -47,21 +47,6 @@ const EXTRA_SERVICES = [
   'Ongoing Support & Maintenance'
 ];
 
-const INITIAL_INDUSTRIES = [
-  'Defense & Military Tech',
-  'EdTech',
-  'SaaS',
-  'MedTech',
-  'Gaming',
-  'AI Products',
-  'B2B Services',
-  'Nonprofit',
-  'Wellness',
-  'Web3'
-];
-
-const EXTRA_INDUSTRIES = ['FinTech'];
-
 const SOCIAL_LINKS = [
   { label: 'LinkedIn', href: 'https://linkedin.com' },
   { label: 'Behance', href: 'https://behance.net' },
@@ -391,10 +376,10 @@ const FOOTER_STYLES = `
     justify-content: space-between;
   }
 
-  /* 5-Column Top Grid */
+  /* 4-Column Top Grid */
   .bf-top-grid {
     display: grid;
-    grid-template-columns: 3.69fr 1.02fr 2.22fr 1.70fr 1.37fr;
+    grid-template-columns: 3.69fr 1.02fr 2.22fr 1.37fr;
     column-gap: 24px;
     row-gap: 32px;
     margin-bottom: 56px;
@@ -703,10 +688,11 @@ const FOOTER_STYLES = `
 
   .bf-clock-meta {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 18px;
-    white-space: nowrap;
+    gap: 8px;
+    white-space: normal;
     color: var(--bf-muted);
     font-size: 13px;
     line-height: 1.2;
@@ -717,6 +703,7 @@ const FOOTER_STYLES = `
     align-items: center;
     gap: 6px;
     min-width: 0;
+    max-width: 100%;
   }
 
   .bf-meta-item svg {
@@ -843,7 +830,6 @@ export function Footer({
 }) {
   const [copied, setCopied] = useState(false);
   const [showAllServices, setShowAllServices] = useState(false);
-  const [showAllIndustries, setShowAllIndustries] = useState(false);
   const [imgError, setImgError] = useState(false);
   const [now, setNow] = useState(() => new Date());
 
@@ -895,7 +881,7 @@ export function Footer({
       <style>{FOOTER_STYLES}</style>
 
       <div className="bf-inner">
-        {/* Top 5-Column Grid */}
+        {/* Top 4-Column Grid */}
         <div className="bf-top-grid">
           {/* Column 1: Contact & CTA */}
           <div className="bf-col-contact">
@@ -1024,38 +1010,7 @@ export function Footer({
             </button>
           </div>
 
-          {/* Column 4: Industries */}
-          <div>
-            <h3 className="bf-col-heading">Industries</h3>
-            <ul className="bf-links">
-              {INITIAL_INDUSTRIES.map((label) => (
-                <li key={label}>
-                  <a href={toSlug(label)}>{label}</a>
-                </li>
-              ))}
-            </ul>
-            <div className={`bf-extra-wrapper${showAllIndustries ? ' bf-open' : ''}`}>
-              <div className="bf-extra-inner">
-                <ul className="bf-extra-list">
-                  {EXTRA_INDUSTRIES.map((label) => (
-                    <li key={label}>
-                      <a href={toSlug(label)}>{label}</a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-            <button
-              type="button"
-              className="bf-show-more-btn"
-              aria-expanded={showAllIndustries}
-              onClick={() => setShowAllIndustries((prev) => !prev)}
-            >
-              {showAllIndustries ? 'Show less' : `Show more (${EXTRA_INDUSTRIES.length})`}
-            </button>
-          </div>
-
-          {/* Column 5: Contact us */}
+          {/* Column 4: Contact us */}
           <div>
             <h3 className="bf-col-heading">Contact us:</h3>
             <ul className="bf-links">
