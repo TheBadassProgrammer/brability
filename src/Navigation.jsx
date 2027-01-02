@@ -106,9 +106,9 @@ export default function Navigation() {
     mobileMenuOpen,
     setMobileMenuOpen,
     openBookingModal,
-    selectServiceFromNav,
     setDetailModal,
   } = useContext(AppContext);
+  const isHomePage = window.location.pathname === '/';
   const [isVisible, setIsVisible] = useState(true);
   const previousScrollY = useRef(0);
 
@@ -176,50 +176,43 @@ export default function Navigation() {
               <div className="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full pt-2.5 w-[225px] z-50">
                 <div className="nav-dropdown-panel divide-y divide-white/[0.07]">
                   <a
-                    href="#services-section"
-                    onClick={() => selectServiceFromNav(0)}
+                    href="/services/"
                     className="nav-dropdown-link"
                   >
                     Product UX/UI Design
                   </a>
                   <a
-                    href="#services-section"
-                    onClick={() => selectServiceFromNav(2)}
+                    href="/services/"
                     className="nav-dropdown-link"
                   >
                     Website Design
                   </a>
                   <a
-                    href="#services-section"
-                    onClick={() => selectServiceFromNav(3)}
+                    href="/services/"
                     className="nav-dropdown-link"
                   >
                     Brand Identity Design
                   </a>
                   <a
-                    href="#services-section"
-                    onClick={() => selectServiceFromNav(1)}
+                    href="/services/"
                     className="nav-dropdown-link"
                   >
                     Frontend &amp; Backend Development
                   </a>
                   <a
-                    href="#services-section"
-                    onClick={() => selectServiceFromNav(4)}
+                    href="/services/"
                     className="nav-dropdown-link"
                   >
                     Website Development
                   </a>
                   <a
-                    href="#services-section"
-                    onClick={() => selectServiceFromNav(5)}
+                    href="/services/"
                     className="nav-dropdown-link"
                   >
                     Web App Development
                   </a>
                   <a
-                    href="#services-section"
-                    onClick={() => selectServiceFromNav(6)}
+                    href="/services/"
                     className="nav-dropdown-link"
                   >
                     Mobile App Design &amp; Development
@@ -250,7 +243,7 @@ export default function Navigation() {
             {[
               { label: 'Works', href: '#works-section' },
               { label: 'About', href: '#about-section' },
-              { label: 'Blog', href: '#blog-section' },
+              { label: isHomePage ? 'Inside' : 'Blog', href: '/blog/' },
               { label: 'Contacts', href: '#footer-section' },
             ].map((item) => (
               <a key={item.label} href={item.href} className="nav-link-item">
@@ -334,7 +327,7 @@ export default function Navigation() {
           <div className="pointer-events-auto lg:hidden max-w-[1440px] mx-auto mt-2 rounded-[16px] bg-[#1E1E22] border border-white/10 px-4 py-5 space-y-3 shadow-2xl">
             <div className="grid grid-cols-2 gap-2 text-sm">
               <a
-                href="#services-section"
+                href="/services/"
                 onClick={() => setMobileMenuOpen(false)}
                 className="p-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08]"
               >
@@ -362,11 +355,11 @@ export default function Navigation() {
                 About Studio
               </a>
               <a
-                href="#blog-section"
+                href="/blog/"
                 onClick={() => setMobileMenuOpen(false)}
                 className="p-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08]"
               >
-                Insights Blog
+                {isHomePage ? 'Inside' : 'Insights Blog'}
               </a>
               <a
                 href="#faq-section"

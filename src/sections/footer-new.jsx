@@ -8,7 +8,7 @@ const PAGES_LINKS = [
   { label: 'Home', href: '#home' },
   { label: 'Works', href: '#works' },
   { label: 'Pricing', href: '#pricing' },
-  { label: 'Blog', href: '#blog' },
+  { label: 'Blog', href: '/blog/' },
   { label: 'Contacts', href: '#contacts' },
   { label: 'About', href: '#about' }
 ];

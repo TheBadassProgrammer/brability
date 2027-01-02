@@ -13,7 +13,9 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(root, 'index.html'),
+        blog: resolve(root, 'blog/index.html'),
         restaurantGrowthPack: resolve(root, 'restaurant-growth-pack/index.html'),
+        services: resolve(root, 'services/index.html'),
       },
     },
   },

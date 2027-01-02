@@ -334,7 +334,6 @@ export default function ServicesDeck() {
   const [showForm, setShowForm] = useState(false);
   const [toastMsg, setToastMsg] = useState('');
   const [toastVisible, setToastVisible] = useState(false);
-  const [deckIsActive, setDeckIsActive] = useState(false);
 
   useEffect(() => {
     modalOpenRef.current = modalOpen;
@@ -682,15 +681,6 @@ export default function ServicesDeck() {
 
   const closeModal = useCallback(() => setModalOpen(false), []);
 
-  const goToAbout = useCallback(() => {
-    const aboutSection = document.getElementById('about-section');
-    if (!aboutSection) {
-      console.error('Unable to find the About Us section.');
-      return;
-    }
-    aboutSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, []);
-
   const onCardClick = useCallback((i) => {
     if (spreadRafRef.current !== null || performance.now() < introFadeEndRef.current) return;
     if (stepRef.current === 0) return goTo(1);
@@ -733,10 +723,6 @@ export default function ServicesDeck() {
       const rect = root.getBoundingClientRect();
       const navHeight = document.querySelector('header')?.offsetHeight ?? 0;
       return rect.top <= navHeight && rect.bottom >= navHeight;
-    };
-
-    const updateDeckVisibility = () => {
-      setDeckIsActive(isDeckActiveInViewport());
     };
 
     const alignDeckToViewport = () => {
@@ -823,11 +809,8 @@ export default function ServicesDeck() {
       stopSpread(true);
       updateMetrics();
       renderDeck(stepRef.current);
-      updateDeckVisibility();
     };
 
-    updateDeckVisibility();
-    window.addEventListener('scroll', updateDeckVisibility, { passive: true });
     window.addEventListener('wheel', onWheel, { passive: false });
     window.addEventListener('touchstart', onTouchStart, { passive: true });
     window.addEventListener('touchmove', onTouchMove, { passive: false });
@@ -838,7 +821,6 @@ export default function ServicesDeck() {
       stopSpread(true);
       clearTimeout(wheelTRef.current);
       clearTimeout(toastTRef.current);
-      window.removeEventListener('scroll', updateDeckVisibility);
       window.removeEventListener('wheel', onWheel);
       window.removeEventListener('touchstart', onTouchStart);
       window.removeEventListener('touchmove', onTouchMove);
@@ -856,21 +838,6 @@ export default function ServicesDeck() {
       {/* Stone veining & vignette layers */}
       <div className="pointer-events-none absolute inset-0 table-veins opacity-75" />
       <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(circle at 50% 48%,transparent 38%,rgba(0,0,0,.72))' }} />
-
-      {/* Top navigation */}
-      <header className="absolute top-0 inset-x-0 z-40 px-4 sm:px-8 py-4 sm:py-5 flex items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={() => goTo(0)}
-          aria-label="Return to start"
-          className="group flex items-center gap-3 text-left p-1.5 -ml-1.5 rounded-xl hover:bg-white/[0.03] transition"
-        >
-          <span className="w-8 h-8 rounded-lg border border-white/15 bg-white/[0.03] flex items-center justify-center font-display text-sm font-semibold text-zinc-200 group-hover:border-white/35 transition">B</span>
-          <span className="flex flex-col leading-tight">
-            <span className="font-display text-xs sm:text-[13px] tracking-[0.26em] text-zinc-100 uppercase">Brability</span>
-          </span>
-        </button>
-      </header>
 
       {/* Step 00 hero intro */}
       <section
@@ -954,27 +921,6 @@ export default function ServicesDeck() {
           </div>
         ))}
       </main>
-
-      <button
-        type="button"
-        onClick={goToAbout}
-        aria-label="Continue to About Us"
-        className={`${deckIsActive ? 'fixed' : 'absolute'} bottom-5 left-1/2 z-40 inline-flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/20 bg-black/45 px-5 py-3 text-[10px] font-medium tracking-[0.2em] uppercase text-zinc-200 backdrop-blur-md transition hover:border-white/45 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white`}
-      >
-        Next
-        <svg
-          className="h-4 w-4"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M12 5v14m-7-7 7 7 7-7" />
-        </svg>
-      </button>
 
       {/* Locked-dimension service detail & brief modal */}
       <div

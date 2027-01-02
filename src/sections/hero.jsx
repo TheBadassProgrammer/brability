@@ -47,7 +47,6 @@ function ManifestoSentence({ text, italicWord, wordOffset }) {
 export default function Hero() {
   const {
     HERO_PILLARS,
-    selectServiceFromNav,
     safeWrapperRef,
     safeDomLockupRef,
     safeDontSlotRef,
@@ -236,8 +235,7 @@ export default function Hero() {
             {HERO_PILLARS.map((pillar) => (
               <a
                 key={pillar.label}
-                href="#services-section"
-                onClick={() => selectServiceFromNav(pillar.serviceIndex)}
+                href="/services/"
                 className="pillar-nav-item text-center"
               >
                 <span>{pillar.label}</span>

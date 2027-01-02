@@ -9,11 +9,9 @@ import WeAre from './sections/we-are.jsx';
 import Works from './sections/works.jsx';
 import ClientReferences from './sections/client-references.jsx';
 import FromTheFounder from './sections/from-the-founder.jsx';
-import ServicesDeck from './sections/services_deck.jsx';
 import AboutUs from './sections/about_us.jsx';
 import WhyChooseUs from './sections/why-choose-us.jsx';
 import Timeline from './sections/timeline.jsx';
-import Blog from './sections/blog.jsx';
 import Faq from './sections/faq.jsx';
 import AskAi from './sections/ask-ai.jsx';
 import { Footer } from './sections/footer-new.jsx';
@@ -35,11 +33,9 @@ function AppContent() {
         <Works />
         <ClientReferences />
         <FromTheFounder />
-        <ServicesDeck />
         <AboutUs />
         <WhyChooseUs />
         <Timeline />
-        <Blog />
         <Faq />
         <AskAi />
       </main>
