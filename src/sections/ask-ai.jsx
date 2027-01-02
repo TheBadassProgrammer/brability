@@ -1,33 +1,13 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
-import chairImage from '../assets/chair.webp';
-import tableImage from '../assets/table.webp';
-import telephoneImage from '../assets/telephone.webp';
 
 // Fallback AppContext so this single file compiles standalone without ../AppContext.jsx.
 // When copying back into your multi-file project, swap this back to:
 // import AppContext from '../AppContext.jsx';
 export const AppContext = createContext(null);
 
-// Temporary stand-in orange — live CSS/hex values from brability.com couldn't be inspected.
-// Replace this value with the exact orange hex shade used in your Brability brand stylesheet.
 const BRABILITY_ORANGE = '#FF5A1F';
-
-const TABLE_IMAGE_SRC = tableImage;
-const CHAIR_IMAGE_SRC = chairImage;
-const TELEPHONE_IMAGE_SRC = telephoneImage;
-
-// Fine-tune these two alignment values if your local PNGs include extra transparent padding:
-// - TELEPHONE_REST_BOTTOM_CLASS lifts/lowers the phone onto your table's surface.
-// - TABLE_EDGE_OFFSET_RATIO controls how far right (as a fraction of table width) the phone lands first.
-const TELEPHONE_REST_BOTTOM_CLASS = 'bottom-[79%]';
-const TABLE_EDGE_OFFSET_RATIO = 0.28;
-
-// Expanded geometric sans-serif font stack closely matching the reference photo
-// (similar to Termina / Agrandir Wide). Swap this constant if you host an exact local font file.
 const STRIP_FONT_FAMILY =
   "'Zalando Sans Expanded', 'Encode Sans Expanded', sans-serif";
-
-// Brability contact details displayed inside the "Start Your Project" popup modal
 const BRABILITY_WHATSAPP_DISPLAY = '+91 7667871166';
 const BRABILITY_WHATSAPP_NUMBER = '917667871166';
 const BRABILITY_EMAIL = 'admin@brability.com';
@@ -41,214 +21,6 @@ const AI_SEARCH_URLS = {
   perplexity: `https://www.perplexity.ai/search?q=${encodeURIComponent(BRABILITY_AI_PROMPT)}`,
   gemini: `https://gemini.google.com/app?prompt=${encodeURIComponent(BRABILITY_AI_PROMPT)}`,
 };
-
-/**
- * Fallback inline SVG for the round wooden coffee table when the local asset isn't present (e.g. Preview).
- */
-function TableFallbackSvg({ className = '' }) {
-  return (
-    <svg
-      viewBox="0 0 330 218"
-      className={className}
-      fill="none"
-      role="img"
-      aria-label="Wooden round coffee table"
-    >
-      <defs>
-        <linearGradient id="askai-table-top" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#D7AE8D" />
-          <stop offset="55%" stopColor="#C1916D" />
-          <stop offset="100%" stopColor="#A97957" />
-        </linearGradient>
-        <linearGradient id="askai-table-edge" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#A0704E" />
-          <stop offset="100%" stopColor="#7C5336" />
-        </linearGradient>
-        <linearGradient id="askai-table-leg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#B88662" />
-          <stop offset="100%" stopColor="#7F5438" />
-        </linearGradient>
-      </defs>
-      {/* Back-right leg */}
-      <path d="M214 68 L236 168 L252 165 L234 65 Z" fill="#8A5E40" />
-      {/* Far-left splayed leg */}
-      <path d="M62 72 Q52 128 38 184 L55 186 Q72 130 88 74 Z" fill="#946648" />
-      {/* Far-right curved bentwood leg */}
-      <path
-        d="M236 74 Q266 78 286 116 L310 202 L292 204 L268 122 Q252 94 218 88 Z"
-        fill="url(#askai-table-leg)"
-      />
-      {/* Front-center curved bentwood leg */}
-      <path
-        d="M150 86 Q132 104 126 144 L112 214 L132 214 L148 140 Q158 106 184 90 Z"
-        fill="url(#askai-table-leg)"
-      />
-      {/* Subtle underside leg bridge */}
-      <path d="M98 76 L246 72 L240 84 L96 86 Z" fill="#6F492F" />
-      {/* Table rim depth */}
-      <ellipse cx="165" cy="48" rx="152" ry="38" fill="url(#askai-table-edge)" />
-      {/* Flat tabletop surface */}
-      <ellipse cx="165" cy="41" rx="152" ry="36" fill="url(#askai-table-top)" />
-      {/* Subtle wood grain highlight */}
-      <ellipse
-        cx="165"
-        cy="39"
-        rx="126"
-        ry="25"
-        stroke="#E4C1A3"
-        strokeOpacity="0.35"
-        strokeWidth="1.5"
-      />
-      <path
-        d="M52 42 Q160 28 278 44"
-        stroke="#9A6B49"
-        strokeOpacity="0.22"
-        strokeWidth="1.2"
-      />
-    </svg>
-  );
-}
-
-/**
- * Fallback inline SVG for the curved wooden armchair when the local asset isn't present (e.g. Preview).
- */
-function ChairFallbackSvg({ className = '' }) {
-  return (
-    <svg
-      viewBox="0 0 260 340"
-      className={className}
-      fill="none"
-      role="img"
-      aria-label="Wooden curved armchair"
-    >
-      <defs>
-        <linearGradient id="askai-chair-back-in" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#DEB895" />
-          <stop offset="60%" stopColor="#C49771" />
-          <stop offset="100%" stopColor="#9C6F4D" />
-        </linearGradient>
-        <linearGradient id="askai-chair-seat" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#E6C7AA" />
-          <stop offset="100%" stopColor="#C29671" />
-        </linearGradient>
-        <linearGradient id="askai-chair-wood" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#C99E79" />
-          <stop offset="100%" stopColor="#8F6343" />
-        </linearGradient>
-      </defs>
-      {/* Rear-left inner leg */}
-      <path d="M98 164 L112 292 L124 290 L114 162 Z" fill="#9D704E" />
-      {/* Rear-right outer splayed leg */}
-      <path d="M210 154 L236 334 L250 332 L226 152 Z" fill="#A67855" />
-      {/* Curved backrest inner shell */}
-      <path
-        d="M28 84 Q126 -14 234 46 L220 120 Q128 84 42 132 Z"
-        fill="url(#askai-chair-back-in)"
-      />
-      {/* Left armrest wing */}
-      <path d="M28 84 L44 128 L108 118 L100 94 Z" fill="#BF916B" />
-      {/* Right armrest wing */}
-      <path d="M234 46 L218 122 L182 146 L176 112 Z" fill="#B68761" />
-      {/* Seat surface */}
-      <path
-        d="M36 164 L172 150 L214 176 L34 188 Z"
-        fill="url(#askai-chair-seat)"
-      />
-      {/* Under-seat front apron */}
-      <path d="M34 188 L214 176 L210 190 L34 202 Z" fill="#A87A56" />
-      {/* Front-left leg */}
-      <path d="M28 112 L42 114 L26 336 L10 336 Z" fill="url(#askai-chair-wood)" />
-      {/* Front-right leg */}
-      <path d="M178 134 L194 134 L172 336 L156 336 Z" fill="url(#askai-chair-wood)" />
-      {/* Subtle rim highlight on backrest */}
-      <path
-        d="M30 84 Q126 -12 232 46"
-        stroke="#F0D4BA"
-        strokeOpacity="0.6"
-        strokeWidth="2"
-      />
-    </svg>
-  );
-}
-
-/**
- * Fallback inline SVG for the vintage black rotary telephone when the local asset isn't present.
- */
-function TelephoneFallbackSvg({ className = '' }) {
-  return (
-    <svg
-      viewBox="0 0 180 120"
-      className={className}
-      fill="none"
-      role="img"
-      aria-label="Vintage black rotary telephone"
-    >
-      <defs>
-        <linearGradient id="askai-phone-body" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#35353B" />
-          <stop offset="50%" stopColor="#17171B" />
-          <stop offset="100%" stopColor="#09090B" />
-        </linearGradient>
-      </defs>
-      {/* Coiled cord resting to the left */}
-      <path
-        d="M46 34 C34 40 36 52 44 58 C34 62 24 72 28 84 C32 94 46 92 48 80 C50 92 60 94 64 82"
-        stroke="#151519"
-        strokeWidth="5.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M34 94 C18 96 14 84 22 76 C28 70 42 74 44 82"
-        stroke="#1F1F24"
-        strokeWidth="4.5"
-        strokeLinecap="round"
-      />
-      {/* Telephone base body */}
-      <path
-        d="M52 106 L58 60 C60 46 72 38 104 38 C136 38 148 46 150 60 L156 106 C156 112 150 115 142 115 L66 115 C58 115 52 112 52 106 Z"
-        fill="url(#askai-phone-body)"
-      />
-      {/* Base lower highlight lip */}
-      <rect x="52" y="106" width="104" height="5" rx="2.5" fill="#2A2A31" />
-      {/* Cradle prongs */}
-      <rect x="74" y="32" width="12" height="12" rx="3" fill="#18181D" />
-      <rect x="122" y="32" width="12" height="12" rx="3" fill="#18181D" />
-      {/* Handset */}
-      <path
-        d="M40 34 C42 14 66 8 104 8 C142 8 166 14 168 34 C169 40 164 46 154 46 L142 42 C138 30 132 24 104 24 C76 24 70 30 66 42 L54 46 C44 46 39 40 40 34 Z"
-        fill="url(#askai-phone-body)"
-      />
-      {/* Handset top gloss */}
-      <path
-        d="M64 16 Q104 10 144 16"
-        stroke="#666672"
-        strokeOpacity="0.6"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-      {/* Rotary dial outer ring */}
-      <circle cx="104" cy="76" r="24" fill="#D5D5DC" stroke="#0C0C10" strokeWidth="2.5" />
-      {/* Rotary dial inner plate */}
-      <circle cx="104" cy="76" r="10" fill="#F2F2F5" stroke="#303038" strokeWidth="1.2" />
-      {/* Rotary finger holes */}
-      {[
-        [104, 58],
-        [118, 63],
-        [122, 76],
-        [117, 89],
-        [104, 94],
-        [91, 89],
-        [86, 76],
-        [90, 63],
-      ].map(([cx, cy], idx) => (
-        <circle key={idx} cx={cx} cy={cy} r="3.1" fill="#18181C" />
-      ))}
-      {/* Finger stop metal tab */}
-      <path d="M123 84 L132 90" stroke="#A8A8B2" strokeWidth="3" strokeLinecap="round" />
-    </svg>
-  );
-}
 
 /**
  * Copies text using the async Clipboard API with a legacy textarea fallback
@@ -778,33 +550,16 @@ function ContactPopupModal({ isOpen, onClose, returnFocusRef, onNotify }) {
 
 /**
  * AskAi Component
- * Renders the "Ask AI" assistant prompt section followed by a full-width 400px orange strip.
+ * Renders the "Ask AI" assistant prompt section.
  */
-export function AskAi({ launchAiPrompt: launchAiPromptProp, onDiscussClick } = {}) {
+export function AskAi({ launchAiPrompt: launchAiPromptProp } = {}) {
   // Read launchAiPrompt from a direct prop or AppContext when provided
   const context = useContext(AppContext);
   const launchAiPrompt = launchAiPromptProp ?? context?.launchAiPrompt;
 
-  // Refs driving the scroll-linked telephone motion without triggering React re-renders
-  const stripRef = useRef(null);
-  const tableRef = useRef(null);
-  const phoneRef = useRef(null);
-  const rafRef = useRef(null);
-
-  // Fallback flags when local asset files fail to resolve (e.g. in standalone Preview)
-  const [missingAssets, setMissingAssets] = useState({
-    table: false,
-    chair: false,
-    telephone: false,
-  });
-
   // Transient inline status banner for standalone preview (avoids alert/confirm)
   const [statusMessage, setStatusMessage] = useState(null);
   const timeoutRef = useRef(null);
-
-  // Contact modal visibility and trigger button ref for clean focus restoration
-  const [isContactOpen, setIsContactOpen] = useState(false);
-  const ctaButtonRef = useRef(null);
 
   useEffect(() => {
     return () => {
@@ -812,33 +567,6 @@ export function AskAi({ launchAiPrompt: launchAiPromptProp, onDiscussClick } = {
         clearTimeout(timeoutRef.current);
       }
     };
-  }, []);
-
-  // Load expanded Google Fonts once so the strip headline and button match the reference style
-  useEffect(() => {
-    if (typeof document === 'undefined') return;
-    const fontLinks = [
-      {
-        id: 'askai-font-zalando-sans-expanded',
-        href: 'https://fonts.googleapis.com/css2?family=Zalando+Sans+Expanded:wght@400;500;600;700&display=swap',
-      },
-      {
-        id: 'askai-font-encode-sans-expanded',
-        href: 'https://fonts.googleapis.com/css2?family=Encode+Sans+Expanded:wght@400;500;600;700&display=swap',
-      },
-    ];
-    fontLinks.forEach(({ id, href }) => {
-      try {
-        if (document.getElementById(id)) return;
-        const link = document.createElement('link');
-        link.id = id;
-        link.rel = 'stylesheet';
-        link.href = href;
-        document.head.appendChild(link);
-      } catch (error) {
-        console.warn(`Could not load font stylesheet ${id}:`, error);
-      }
-    });
   }, []);
 
   /**
@@ -884,124 +612,13 @@ export function AskAi({ launchAiPrompt: launchAiPromptProp, onDiscussClick } = {
     }
   };
 
-  /**
-   * Handles the "Let's GOOOOO!" CTA button press without using alert/confirm.
-   */
-  const handleCtaClick = () => {
-    try {
-      setIsContactOpen(true);
-      if (typeof onDiscussClick === 'function') {
-        onDiscussClick();
-      }
-    } catch (error) {
-      console.error('Failed to handle discuss CTA click:', error);
-      showStatus('Could not open the contact dialog. Check the console for details.');
-    }
-  };
-
-  // Drive the 2-stage telephone animation on scroll:
-  //   1) 0.00 -> 0.55: Enters from top-right corner and lands on the right edge of the table.
-  //   2) 0.55 -> 0.62: Brief settle beat right on the edge of the table.
-  //   3) 0.62 -> 1.00: Slides horizontally across the tabletop to the middle of the table.
-  useEffect(() => {
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-
-    const applyPhoneTransform = () => {
-      const stripEl = stripRef.current;
-      const tableEl = tableRef.current;
-      const phoneEl = phoneRef.current;
-      if (!stripEl || !tableEl || !phoneEl) return;
-
-      if (prefersReducedMotion) {
-        phoneEl.style.transform = 'translate3d(0px, 0px, 0px) rotate(0deg)';
-        return;
-      }
-
-      const vh = window.innerHeight || 1;
-      const vw = window.innerWidth || 1;
-      const scrollY = window.scrollY || window.pageYOffset || 0;
-      const maxPageScroll = Math.max(0, document.documentElement.scrollHeight - vh);
-      const stripRect = stripEl.getBoundingClientRect();
-      const tableRect = tableEl.getBoundingClientRect();
-      const stripDocTop = scrollY + stripRect.top;
-
-      // Compute normalized scroll progress across the viewport window where the strip appears,
-      // clamping the endpoint to maxPageScroll so shorter pages still complete the slide to center.
-      let progress = 1;
-      if (maxPageScroll > 0) {
-        const startScroll = Math.max(0, stripDocTop - vh * 0.98);
-        const endScroll = Math.min(maxPageScroll, Math.max(startScroll + 1, stripDocTop - vh * 0.25));
-        const span = Math.max(1, endScroll - startScroll);
-        progress = Math.max(0, Math.min(1, (scrollY - startScroll) / span));
-      }
-
-      const tableWidth = tableRect.width || 320;
-      const tableCenterX = tableRect.left + tableWidth / 2;
-
-      // Offsets relative to the telephone's resting position at the center of the table
-      const edgeOffsetX = tableWidth * TABLE_EDGE_OFFSET_RATIO;
-      const startX = Math.max(vw * 0.42, vw - tableCenterX + 120);
-      const startY = -Math.max(vh * 0.62, 420);
-
-      let offsetX = 0;
-      let offsetY = 0;
-      let rotationDeg = 0;
-
-      if (progress < 0.55) {
-        // Phase 1: enter from top-right corner onto the right edge of the table
-        const t = progress / 0.55;
-        const easeX = 1 - Math.pow(1 - t, 2.2);
-        const easeY = 1 - Math.pow(1 - t, 3);
-        offsetX = startX + (edgeOffsetX - startX) * easeX;
-        offsetY = startY * (1 - easeY);
-        rotationDeg = 14 * (1 - easeY);
-      } else if (progress < 0.62) {
-        // Phase 2: brief beat sitting at the edge of the table before sliding
-        offsetX = edgeOffsetX;
-        offsetY = 0;
-        rotationDeg = 0;
-      } else {
-        // Phase 3: slide smoothly along the tabletop from the right edge to the center
-        const t = (progress - 0.62) / 0.38;
-        const easeSlide = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-        offsetX = edgeOffsetX * (1 - easeSlide);
-        offsetY = 0;
-        rotationDeg = 0;
-      }
-
-      phoneEl.style.transform = `translate3d(${offsetX.toFixed(2)}px, ${offsetY.toFixed(2)}px, 0px) rotate(${rotationDeg.toFixed(2)}deg)`;
-    };
-
-    const scheduleUpdate = () => {
-      if (rafRef.current) return;
-      rafRef.current = window.requestAnimationFrame(() => {
-        rafRef.current = null;
-        applyPhoneTransform();
-      });
-    };
-
-    applyPhoneTransform();
-    window.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', scheduleUpdate);
-
-    return () => {
-      window.removeEventListener('scroll', scheduleUpdate);
-      window.removeEventListener('resize', scheduleUpdate);
-      if (rafRef.current) {
-        window.cancelAnimationFrame(rafRef.current);
-      }
-    };
-  }, []);
-
   return (
-    <div className="min-h-screen w-full bg-[#0A0A0A] text-white overflow-x-clip">
+    <div className="w-full bg-[#0A0A0A] text-white overflow-x-clip">
       {/* =========================================================
           14. "ASK AI" — ASK YOUR AI ASSISTANT ABOUT US
           ========================================================= */}
-      <section className="pt-16 sm:pt-24 pb-44 sm:pb-52 md:pb-56 px-4 sm:px-8 max-w-[1440px] mx-auto border-t border-white/[0.06]">
-        <div className="text-center max-w-xl mx-auto mb-12">
+      <section className="pt-12 sm:pt-16 pb-12 sm:pb-16 px-4 sm:px-8 max-w-[1440px] mx-auto border-t border-white/[0.06]">
+        <div className="text-center max-w-xl mx-auto mb-8">
           <div className="text-[11px] font-semibold tracking-[0.14em] uppercase text-white/45 mb-3">
             ASK AI
           </div>
@@ -1118,107 +735,6 @@ export function AskAi({ launchAiPrompt: launchAiPromptProp, onDiscussClick } = {
           </button>
         </div>
       </section>
-
-      {/* =========================================================
-          FULL-WIDTH 400PX ORANGE STRIP WITH SCROLL-LINKED TELEPHONE
-          ========================================================= */}
-      <section
-        ref={stripRef}
-        aria-label="Let's discuss your great ideas"
-        className="relative w-full min-h-[400px] md:h-[400px] flex flex-col justify-end md:justify-center"
-        style={{ backgroundColor: BRABILITY_ORANGE }}
-      >
-        <div className="relative w-full max-w-[1440px] mx-auto h-full px-6 sm:px-10 md:px-14 lg:px-14 xl:px-24 min-[1440px]:pl-48 pb-10 md:pb-0 flex flex-col-reverse md:flex-row md:items-start justify-between gap-8">
-          {/* Left column: Headline + CTA pill button matched to reference proportions */}
-          <div
-            className="relative z-20 flex flex-col items-start md:pt-[108px] md:max-w-[44%] lg:max-w-none"
-            style={{ fontFamily: STRIP_FONT_FAMILY }}
-          >
-            <h2 className="text-[22px] sm:text-[26px] md:text-[24px] lg:text-[27px] xl:text-[36px] min-[1400px]:text-[40px] font-medium tracking-[0.015em] leading-[1.34] text-[#0A0A0A]">
-              <span className="lg:whitespace-nowrap">Let&apos;s Discuss</span>
-              <br />
-              <span className="lg:whitespace-nowrap">Your Great Ideas...</span>
-            </h2>
-            <button
-              ref={ctaButtonRef}
-              type="button"
-              onClick={handleCtaClick}
-              className="mt-10 sm:mt-12 md:mt-[64px] lg:mt-[68px] h-[52px] sm:h-[58px] lg:h-[64px] px-9 sm:px-11 lg:px-[52px] inline-flex items-center justify-center rounded-full bg-[#0A0A0A] hover:bg-[#1E1E1E] active:scale-[0.98] text-white text-[15px] sm:text-[17px] lg:text-[19px] font-semibold tracking-[0.03em] leading-none whitespace-nowrap transition-all cursor-pointer shadow-sm"
-            >
-              Let&apos;s GOOOOO!
-            </button>
-          </div>
-
-          {/* Right column: Fixed table & chair overlapping top strip edge + scroll-animated telephone */}
-          <div className="relative -mt-[92px] sm:-mt-[110px] md:mt-0 md:absolute md:right-8 lg:right-14 xl:right-24 md:bottom-[210px] lg:bottom-[196px] flex items-end justify-center md:justify-end gap-2 sm:gap-3 lg:gap-4 pointer-events-none select-none">
-            {/* Fixed Table + Scroll-Driven Telephone */}
-            <div
-              ref={tableRef}
-              className="relative z-10 w-[195px] sm:w-[255px] md:w-[290px] lg:w-[340px] shrink-0"
-            >
-              {missingAssets.table ? (
-                <TableFallbackSvg className="w-full h-auto block" />
-              ) : (
-                <img
-                  src={TABLE_IMAGE_SRC}
-                  alt="Wooden round coffee table"
-                  draggable={false}
-                  onError={() =>
-                    setMissingAssets((prev) => ({ ...prev, table: true }))
-                  }
-                  className="w-full h-auto block"
-                />
-              )}
-
-              {/* Telephone outer wrapper centers horizontally; inner ref receives JS scroll transforms */}
-              <div
-                className={`absolute left-1/2 -translate-x-1/2 ${TELEPHONE_REST_BOTTOM_CLASS} w-[42%] z-30 pointer-events-none`}
-              >
-                <div ref={phoneRef} className="w-full will-change-transform">
-                  {missingAssets.telephone ? (
-                    <TelephoneFallbackSvg className="w-full h-auto block drop-shadow-[0_6px_8px_rgba(0,0,0,0.28)]" />
-                  ) : (
-                    <img
-                      src={TELEPHONE_IMAGE_SRC}
-                      alt="Vintage rotary telephone"
-                      draggable={false}
-                      onError={() =>
-                        setMissingAssets((prev) => ({ ...prev, telephone: true }))
-                      }
-                      className="w-full h-auto block drop-shadow-[0_6px_8px_rgba(0,0,0,0.28)]"
-                    />
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* Fixed Chair */}
-            <div className="relative z-10 w-[132px] sm:w-[172px] md:w-[195px] lg:w-[225px] shrink-0">
-              {missingAssets.chair ? (
-                <ChairFallbackSvg className="w-full h-auto block" />
-              ) : (
-                <img
-                  src={CHAIR_IMAGE_SRC}
-                  alt="Wooden curved armchair"
-                  draggable={false}
-                  onError={() =>
-                    setMissingAssets((prev) => ({ ...prev, chair: true }))
-                  }
-                  className="w-full h-auto block"
-                />
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Elevated Brability contact popup modal */}
-      <ContactPopupModal
-        isOpen={isContactOpen}
-        onClose={() => setIsContactOpen(false)}
-        returnFocusRef={ctaButtonRef}
-        onNotify={showStatus}
-      />
 
       {/* Non-blocking status toast for standalone preview */}
       {statusMessage && (

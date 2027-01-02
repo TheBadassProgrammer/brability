@@ -41,7 +41,7 @@ export default function FromTheFounder() {
                     Mobashrin
                   </div>
                   <div className="mt-0.5 text-[11px] text-white/65">
-                    Founder &amp; CEO, Cosmos Studio
+                    Founder &amp; CEO, BRABILITY
                   </div>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
